@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<meta name="theme-color" content="#07030f"><title>The Big 40</title><link rel="stylesheet" href="css/style.css">
+<style>
+body{min-height:100dvh;background:radial-gradient(120% 60% at 50% 110%,#ff3fa455,transparent 70%),radial-gradient(90% 45% at 50% -5%,#7a2cff55,transparent 70%),var(--bg);overscroll-behavior:none}
+section{min-height:100dvh;max-width:480px;margin:auto;padding:max(20px,env(safe-area-inset-top)) 18px max(20px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px;align-items:center;justify-content:center;text-align:center}
+.huge{font-size:min(44vw,210px)}.mid{font-size:2.6rem}p{margin:0;max-width:34ch}.small{font-size:.85rem;opacity:.75}
+.frame{position:relative;width:min(100%,calc(100dvh - 310px));min-width:240px;aspect-ratio:1;border-radius:20px;overflow:hidden;background:#000;border:3px solid #bdf3ff;box-shadow:0 0 12px var(--cyan),0 0 34px #29d9ff88}
+.frame>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+video{transform:scaleX(-1)}#ink{touch-action:none}
+#count{display:grid;place-items:center;font-size:8rem;pointer-events:none}
+.row{display:flex;gap:10px;width:100%;justify-content:center;flex-wrap:wrap}
+.sw{width:44px;height:44px;border-radius:50%;border:3px solid #0000;background:var(--s);background-clip:content-box;padding:5px}
+.sw[aria-pressed=true]{border-color:#fff}
+.full{width:100%}
+</style></head><body>
+<section id="home"><h2 class="neon orange mid">The Big</h2><h1 class="neon cyan huge">40</h1>
+ <p>Take a selfie, sign it in neon, and watch it join <b id="who">the birthday</b> mosaic on the big screen.</p>
+ <button class="btn full" id="start">Take my selfie</button><p class="small">Your photo will be shown on the party screen and kept by the hosts.</p><p class="err" id="homeErr" role="alert"></p></section>
+<section id="cam" hidden><h2 class="neon pink mid">Strike a pose</h2><div class="frame"><video id="video" playsinline muted autoplay></video><div id="count" class="neon pink" aria-live="assertive"></div></div>
+ <p id="camMsg" role="status"></p><button class="btn full" id="snap">Take photo</button><label class="btn alt full">Choose or take with my camera<input id="file" type="file" accept="image/*" capture="user" hidden></label></section>
+<section id="edit" hidden><h2 class="neon pink" style="font-size:1.7rem">Sign it in neon</h2><div class="frame" id="stage"><canvas id="shot" width="900" height="900"></canvas><canvas id="glow" width="900" height="900"></canvas><canvas id="ink" width="900" height="900" aria-label="Draw here with your finger"></canvas></div>
+ <div class="row" id="colors"></div><div class="row"><button class="btn alt" id="undo">Undo</button><button class="btn alt" id="clear">Clear</button><button class="btn alt" id="retake">Retake</button></div>
+ <input id="name" maxlength="24" placeholder="Your name (optional)" aria-label="Your name (optional)" autocomplete="given-name"><button class="btn full" id="send">Send to the big screen</button><p class="err" id="err" role="alert"></p></section>
+<section id="done" hidden><h1 class="neon cyan" style="font-size:3.2rem">You're on!</h1><p id="doneMsg">Look up at the big screen.</p><button class="btn" id="again">Take another</button></section>
+<script src="vendor/supabase.js"></script><script type="module" src="js/guest.js"></script></body></html>

@@ -1,0 +1,23 @@
+@font-face{font-family:Exo;font-weight:500;src:url(../vendor/exo-2-latin-500-normal.woff2)}
+@font-face{font-family:Exo;font-weight:800;src:url(../vendor/exo-2-latin-800-normal.woff2)}
+@font-face{font-family:Exo;font-weight:900;font-style:italic;src:url(../vendor/exo-2-latin-900-italic.woff2)}
+@font-face{font-family:ExoX;font-weight:500;src:url(../vendor/exo-2-latin-ext-500-normal.woff2)}
+@font-face{font-family:ExoX;font-weight:800;src:url(../vendor/exo-2-latin-ext-800-normal.woff2)}
+@font-face{font-family:ExoX;font-weight:900;font-style:italic;src:url(../vendor/exo-2-latin-ext-900-italic.woff2)}
+:root{--pink:#ff3fa4;--cyan:#29d9ff;--orange:#ffa02e;--violet:#b04dff;--bg:#07030f;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#fff;font:500 16px/1.4 Exo,ExoX,system-ui,sans-serif}
+[hidden]{display:none!important}
+.neon{--c:var(--pink);margin:0;font:italic 900 2rem/1 Exo,ExoX,sans-serif;text-transform:uppercase;color:#2b0a26;
+  -webkit-text-stroke:.09em #fff;paint-order:stroke fill;filter:drop-shadow(0 0 .04em var(--c)) drop-shadow(0 0 .12em var(--c)) drop-shadow(0 0 .3em var(--c))}
+.pink{--c:var(--pink);-webkit-text-stroke-color:#ffb3da}.cyan{--c:var(--cyan);-webkit-text-stroke-color:#bdf3ff}.orange{--c:var(--orange);-webkit-text-stroke-color:#ffdca8}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.btn{border:2px solid var(--pink);background:#ff3fa426;border-radius:999px;padding:.85em 1.6em;font-weight:800;min-height:48px;box-shadow:0 0 18px #ff3fa466,inset 0 0 12px #ff3fa433}
+.btn:disabled{opacity:.45;box-shadow:none}
+.btn.alt{border-color:#ffffff55;background:#ffffff10;box-shadow:none}
+input:not([type=range]):not([type=checkbox]):not([type=file]){width:100%;padding:.8em 1em;border-radius:12px;border:1px solid #ffffff44;background:#ffffff12}
+.err{color:#ff9ab0;min-height:1.4em}
+.login{position:fixed;inset:0;z-index:99;background:var(--bg);display:grid;gap:14px;place-content:center;justify-items:center;grid-template-columns:min(320px,86vw)}
+.login input,.login .btn{width:100%}

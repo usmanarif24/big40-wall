@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex">
+<title>The Big 40 | Wall</title><link rel="stylesheet" href="css/style.css"><style>
+html,body{height:100%;overflow:hidden;background:#000;cursor:none}
+body:has(.login){cursor:auto}
+canvas{position:fixed;display:block}#bg,#fx{inset:0}#fx{z-index:6;pointer-events:none}
+#mosaic{z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:1vh;box-shadow:0 0 0 .4vh #bdf3ff,0 0 1.6vh .4vh var(--cyan),0 0 6vh #29d9ffaa;transition:box-shadow 1s}
+body.finale #mosaic{box-shadow:0 0 0 .5vh #ffdca8,0 0 3vh 1vh var(--orange),0 0 12vh 2vh var(--pink)}
+.side{position:fixed;z-index:3;top:0;bottom:0;width:var(--side);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1.6vh}
+#left{left:0}#right{right:0}
+:root{--u:min(1vh,calc(var(--side,30vw)/44))}
+.side h2{font-size:calc(var(--u)*4.4)}.side h1{font-size:calc(var(--u)*25)}.side .the{font-size:calc(var(--u)*7)}
+#left>*{transform:rotate(-4deg)}
+#qr{background:#fff;padding:calc(var(--u)*1.2);border-radius:calc(var(--u)*1.5);width:calc(var(--u)*25);box-shadow:0 0 3vh var(--pink)}#qr svg{display:block;width:100%;height:auto}
+.cta{font-size:calc(var(--u)*6)!important}.msg{font-weight:800;font-size:calc(var(--u)*2.7);margin:0;text-shadow:0 0 1vh #000,0 0 1vh #000}
+#spot{position:fixed;z-index:5;left:50%;top:50%;width:min(66vh,44vw);transform:translate(-50%,-50%) rotate(-2deg);text-align:center;pointer-events:none}
+#spot img{display:block;width:100%;border-radius:2vh;border:.5vh solid #ffb3da;box-shadow:0 0 2vh var(--pink),0 0 9vh var(--pink),0 0 0 100vmax #0007}
+#spot .neon{margin-top:2vh;font-size:6vh}
+#spot.in{animation:in .7s cubic-bezier(.2,1.5,.4,1)}@keyframes in{from{opacity:0;transform:translate(-50%,-50%) rotate(14deg) scale(.2)}}
+#happy{position:fixed;z-index:7;left:0;right:0;bottom:5vh;text-align:center;font-size:min(10vh,7vw);animation:pulse 1.6s infinite alternate}@keyframes pulse{to{opacity:.75}}
+#net{position:fixed;z-index:9;right:1vh;bottom:1vh;font-size:1.4vh;opacity:.6}
+</style></head><body>
+<canvas id="bg"></canvas>
+<div class="side" id="left"><h2 class="neon pink">Est. 1986</h2><div class="neon orange the">The Big</div><h1 class="neon cyan">40</h1></div>
+<canvas id="mosaic"></canvas>
+<div class="side" id="right"><h2 class="neon pink cta">Scan + Snap</h2><div id="qr"></div><p class="msg" id="msg">Join the mosaic</p><p class="msg" id="count"></p></div>
+<div id="spot" hidden><img alt=""><div class="neon orange"></div></div><div id="happy" class="neon pink" hidden></div><canvas id="fx"></canvas><div id="net"></div>
+<script src="vendor/supabase.js"></script><script type="module" src="js/wall.js"></script></body></html>
