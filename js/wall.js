@@ -70,7 +70,7 @@ async function loadPortrait() {
 }
 async function load(p) {
   if (pics.has(p.id)) return;
-  const blob = await store.blob(p.id), img = await createImageBitmap(blob);
+  const blob = await store.blob(p), img = await createImageBitmap(blob);
   const thumb = Object.assign(document.createElement('canvas'), { width: 64, height: 64 });
   thumb.getContext('2d').drawImage(img, 0, 0, 64, 64); img.close();
   pics.set(p.id, { thumb, name: p.name, url: URL.createObjectURL(blob) });
@@ -85,7 +85,7 @@ async function sync() {
     const old = settings;
     settings = await store.settings();
     const changed = await loadPortrait();
-    const rows = (await store.list()).filter(p => p.status === 'visible');
+    const rows = (await store.list()).filter(p => p.status === 'visible' && p.kind !== 'memory');
     known = new Map(rows.map(p => [p.id, p]));
     const fresh = rows.filter(p => !pics.has(p.id));
     for (let i = 0; i < fresh.length; i += 8) await Promise.all(fresh.slice(i, i + 8).map(p => load(p).catch(e => console.warn('photo', p.id, e))));
@@ -188,12 +188,12 @@ async function fakeSelfie() {
   x.lineWidth = 18; x.strokeStyle = '#611'; x.beginPath(); x.arc(450, 500, 90, .3, 2.8); x.stroke();
   const name = ['Maya', 'Omar', 'Leyla', 'Sam', 'Zeynep', 'Adam'][Math.floor(Math.random() * 6)];
   x.font = 'italic 900 130px Exo'; x.textAlign = 'center'; x.lineWidth = 12; x.strokeStyle = x.shadowColor = '#ff3fa4'; x.shadowBlur = 30; x.strokeText('Happy 40!', 450, 850);
-  await store.submit(crypto.randomUUID(), name, await new Promise(r => c.toBlob(r, 'image/jpeg', .85)));
+  await store.submit({ id: crypto.randomUUID(), kind: 'selfie', name }, await new Promise(r => c.toBlob(r, 'image/jpeg', .85)));
 }
 
 startBackdrop($('bg'));
 await requireLogin();
-const guest = new URL('./', location.href); if (isDemo && location.search) guest.search = '?demo';
+const guest = new URL('./', location.href); guest.search = isDemo && location.search ? '?demo&selfie' : '?selfie';
 const q = qrcode(0, 'M'); q.addData(guest.href); q.make(); $('qr').innerHTML = q.createSvgTag({ scalable: true, margin: 2 });
 tile = 8; await sync(); while (first) { await wait(3000); await sync(); }
 layout(); addEventListener('resize', layout);

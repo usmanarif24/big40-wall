@@ -1,19 +1,34 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>The Big 40 | Admin</title><link rel="stylesheet" href="css/style.css"><style>
-main{max-width:980px;margin:auto;padding:20px 16px 60px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+main{max-width:980px;margin:auto;padding:20px 16px 60px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 .panel{border:1px solid #ffffff26;background:#ffffff0a;border-radius:16px;padding:16px;margin-bottom:16px}h2:not(.neon){font-size:1.1rem;margin:0 0 12px}
-.btn{padding:.6em 1.1em}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sw{display:flex;gap:10px;align-items:center;min-height:44px;width:100%}.sw input{width:22px;height:22px;accent-color:var(--pink)}
-label.f{display:grid;gap:4px;flex:1 1 200px}input[type=range]{accent-color:var(--pink);min-height:36px}
-#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}.card{border:1px solid #ffffff26;border-radius:12px;overflow:hidden;background:#0c0618}.card img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#222}
-.card.hidden img,.card.pending img{opacity:.4}.card p{margin:8px 10px 0;font-weight:800;min-height:1.4em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.card .row{padding:8px;gap:6px}.card button{flex:1;min-height:44px;border-radius:8px;border:1px solid #ffffff44;background:#ffffff12}
-.danger{border-color:#ff5a6e!important;color:#ffb0ba}.armed{background:#c21c35!important;color:#fff}#toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#2a1245;border:1px solid var(--pink);padding:10px 18px;border-radius:999px}
+.btn{padding:.6em 1.1em;color:#fff;text-decoration:none;display:inline-flex;align-items:center}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sw{display:flex;gap:10px;align-items:center;min-height:44px;width:100%}.sw input{width:22px;height:22px;accent-color:var(--pink)}
+label.f{display:grid;gap:4px;flex:1 1 200px}input[type=range]{accent-color:var(--pink);min-height:36px}select{font:inherit;color:inherit;background:#1a1226;border:1px solid #ffffff44;border-radius:12px;padding:.8em 1em}
+.tabs{display:flex;gap:8px;margin:0 0 16px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}.tabs button{flex:1;min-height:48px;border-radius:12px;border:2px solid #ffffff33;background:#ffffff0d;font-weight:800}
+.tabs button[aria-selected=true]{border-color:var(--pink);background:#ff3fa426;box-shadow:0 0 14px #ff3fa455}.tabs b{color:var(--orange)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}.card{border:1px solid #ffffff26;border-radius:12px;overflow:hidden;background:#0c0618;content-visibility:auto;contain-intrinsic-size:auto 260px}
+.card img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#222}.card.hidden img,.card.pending img{opacity:.4}.card.pending{border-color:var(--orange)}
+.card p{margin:8px 10px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:1.4em}.card .nm{font-weight:800}.card .cp{opacity:.75;font-size:.85rem;margin-top:0}
+.card .row{padding:8px;gap:6px}.card button{flex:1;min-height:44px;border-radius:8px;border:1px solid #ffffff44;background:#ffffff12}
+.danger{border-color:#ff5a6e!important;color:#ffb0ba}.armed{background:#c21c35!important;color:#fff}#toast{position:fixed;z-index:9;left:50%;bottom:16px;transform:translateX(-50%);background:#2a1245;border:1px solid var(--pink);padding:10px 18px;border-radius:999px}
 </style></head><body><main hidden>
-<header><h1 class="neon pink">Party control</h1><div class="row"><a class="btn alt" id="wallLink" href="wall.html" target="_blank" style="color:#fff;text-decoration:none">Open wall</a><button class="btn alt" id="out">Sign out</button></div></header>
-<div class="panel"><h2>On the wall</h2><div class="row"><button class="btn" id="finale"></button></div>
-<label class="sw"><input type="checkbox" data-k="accepting">Guests can send photos</label><label class="sw"><input type="checkbox" data-k="moderation">Approve each photo before it appears</label><label class="sw"><input type="checkbox" data-k="paused">Pause new photos on the wall</label></div>
-<div class="panel"><h2>Setup</h2><div class="row" style="align-items:end"><label class="f">Name on screen<input id="headline" maxlength="24"></label><label class="f">Photos needed to fill the portrait<input id="expected_guests" type="number" min="1" max="2000"></label>
+<header><h1 class="neon pink">Party control</h1><div class="row"><a class="btn alt" id="wallLink" href="wall.html" target="_blank">Mosaic screen</a><a class="btn alt" id="slideLink" href="slideshow.html" target="_blank">Slideshow screen</a><button class="btn alt" id="out">Sign out</button></div></header>
+<div class="tabs" role="tablist"><button role="tab" id="tabSelfie" aria-selected="true">Mosaic selfies <span></span></button><button role="tab" id="tabMemory" aria-selected="false">Slideshow photos <span></span></button></div>
+<section id="pSelfie" role="tabpanel" aria-labelledby="tabSelfie">
+<div class="panel"><h2>Mosaic screen</h2><div class="row"><button class="btn" id="finale"></button></div>
+<label class="sw"><input type="checkbox" data-k="accepting">Guests can send selfies</label><label class="sw"><input type="checkbox" data-k="moderation">Approve each selfie before it appears</label><label class="sw"><input type="checkbox" data-k="paused">Pause new selfies on the screen</label></div>
+<div class="panel"><h2>Mosaic setup</h2><div class="row" style="align-items:end"><label class="f">Name on screen<input id="headline" maxlength="24"></label><label class="f">Selfies needed to fill the portrait<input id="expected_guests" type="number" min="1" max="2000"></label>
 <label class="f"><span>Portrait strength: <b id="bv"></b>%</span><input id="blend" type="range" min="0" max="90"></label><label class="btn alt">Upload portrait<input id="portrait" type="file" accept="image/*" hidden></label></div></div>
-<div class="panel"><h2>Photos <span id="n"></span></h2><div id="grid"></div></div>
-<div class="panel"><h2>After the party</h2><div class="row"><button class="btn alt" id="zip">Download all photos</button><button class="btn danger" id="wipe">Delete all photos</button></div></div>
+</section>
+<section id="pMemory" role="tabpanel" aria-labelledby="tabMemory" hidden>
+<div class="panel"><h2>Slideshow screen</h2>
+<label class="sw"><input type="checkbox" data-k="accepting_memories">Guests can share photos</label><label class="sw"><input type="checkbox" data-k="moderation_memories">Approve each photo before it plays</label><label class="sw"><input type="checkbox" data-k="slide_selfies">Also play mosaic selfies in the slideshow</label>
+<div class="row" style="align-items:end;margin-top:8px"><label class="f"><span>Seconds per photo: <b id="sv"></b></span><input id="slide_seconds" type="range" min="3" max="20"></label>
+<label class="f">Order<select id="slide_order"><option value="random">Shuffle</option><option value="upload">Order shared</option></select></label></div>
+<p style="margin:14px 0 0">Link to send guests now: <a id="shareLink" style="color:var(--cyan);word-break:break-all"></a> <button class="btn alt" id="copy">Copy</button></p></div>
+</section>
+<div class="panel"><div class="row" style="justify-content:space-between;margin-bottom:12px"><h2 style="margin:0">Photos <span id="n"></span></h2><button class="btn" id="approveAll" hidden>Approve all waiting</button></div><div id="grid"></div></div>
+<div class="panel"><h2>After the party</h2><div class="row"><button class="btn alt" id="zip">Download all photos</button><button class="btn danger" id="wipe">Delete all in this tab</button></div></div>
 </main><div id="toast" role="status" hidden></div>
 <script src="vendor/supabase.js"></script><script type="module" src="js/admin.js"></script></body></html>

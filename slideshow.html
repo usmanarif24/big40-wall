@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex">
+<title>The Big 40 | Slideshow</title><link rel="stylesheet" href="css/style.css"><style>
+html,body{height:100%;overflow:hidden;background:#000;cursor:none}body:has(.login){cursor:auto}
+#bg{position:fixed;inset:0;opacity:.45}
+.slide{position:fixed;inset:0;opacity:0;transition:opacity 1.4s ease}.slide.on{opacity:1}
+.slide .blur{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;filter:blur(40px) brightness(.45) saturate(1.3)}
+.slide .pic{position:absolute;left:50%;top:46%;max-width:78vw;max-height:76vh;transform:translate(-50%,-50%);border-radius:1.2vh;border:.5vh solid #fff;
+  box-shadow:0 0 0 .3vh var(--c,#ff3fa4),0 0 3vh var(--c,#ff3fa4),0 2vh 6vh #000c}
+.slide.on .pic{animation:kb var(--d,7s) ease-out forwards}
+@keyframes kb{from{transform:translate(-50%,-50%) scale(1.06) rotate(var(--r,-1deg))}to{transform:translate(-50%,-50%) scale(1) rotate(0)}}
+.cap{position:absolute;left:0;right:0;bottom:3.5vh;text-align:center;display:grid;gap:.8vh;justify-items:center}
+.cap .neon{font-size:5.4vh;max-width:80vw}.cap .by{font-weight:800;font-size:2.6vh;text-shadow:0 0 1vh #000,0 0 2vh #000}
+#title{position:fixed;z-index:4;left:3vh;top:2.5vh;font-size:4.6vh;transform:rotate(-3deg)}
+#qrbox{position:fixed;z-index:4;right:2.5vh;bottom:2.5vh;display:grid;justify-items:center;gap:.8vh;text-align:center;font-weight:800;font-size:1.8vh;text-shadow:0 0 1vh #000}
+#qr{background:#fff;padding:.8vh;border-radius:1vh;width:14vh;box-shadow:0 0 2.5vh var(--cyan)}#qr svg{display:block;width:100%;height:auto}
+#empty{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:3vh;text-align:center}#empty h1{font-size:8vh}#empty #qr2{background:#fff;padding:1.5vh;border-radius:2vh;width:34vh;box-shadow:0 0 4vh var(--pink)}#empty svg{display:block;width:100%;height:auto}
+#net{position:fixed;z-index:9;right:1vh;top:1vh;font-size:1.4vh;opacity:.6}
+</style></head><body>
+<canvas id="bg"></canvas><div class="slide" id="a"></div><div class="slide" id="b"></div>
+<div id="title" class="neon orange">The Big 40</div>
+<div id="qrbox"><div id="qr"></div><span>Add your photos</span></div>
+<div id="empty" hidden><h1 class="neon pink">Share your photos</h1><div id="qr2"></div><p class="neon cyan" style="font-size:4vh">Scan to add memories</p></div><div id="net"></div>
+<script src="vendor/supabase.js"></script><script type="module" src="js/slideshow.js"></script></body></html>
