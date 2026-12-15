@@ -32,6 +32,18 @@ function card(p) {
   lazy.observe(el);
   return el;
 }
+// Preview of the portrait the mosaic is revealing.
+let portraitShown;
+async function showPortrait(path) {
+  if (path === portraitShown) return;
+  portraitShown = path;
+  const img = $('portraitImg'), old = img.src;
+  $('portraitCap').textContent = path ? 'Current portrait' : 'No portrait yet: the screen shows a 40';
+  $('portraitBtn').firstChild.textContent = path ? 'Change portrait' : 'Upload portrait';
+  img.hidden = !path;
+  if (old) { URL.revokeObjectURL(old); img.removeAttribute('src'); }
+  if (path) try { img.src = URL.createObjectURL(await store.portrait(path)); } catch (e) { console.warn(e); portraitShown = null; }
+}
 let busy = false, again = false;
 async function refresh() {
   if (busy) { again = true; return; }
@@ -40,7 +52,8 @@ async function refresh() {
     settings = await store.settings(); rows = (await store.list()).reverse();
     for (const i of document.querySelectorAll('[data-k]')) i.checked = settings[i.dataset.k];
     for (const k of ['headline', 'finale_every', 'finale_seconds', 'expected_guests', 'blend', 'slide_seconds', 'slide_order']) if (document.activeElement !== $(k)) $(k).value = settings[k];
-    $('bv').textContent = $('blend').value; $('sv').textContent = $('slide_seconds').value;
+    $('bv').textContent = $('blend').value;
+    showPortrait(settings.portrait_path); $('sv').textContent = $('slide_seconds').value;
     for (const [t, k] of [['tabSelfie', 'selfie'], ['tabMemory', 'memory']]) {
       const w = rows.filter(r => r.kind === k && r.status === 'pending').length;
       $(t).querySelector('span').innerHTML = w ? `<b>(${w} waiting)</b>` : '';
