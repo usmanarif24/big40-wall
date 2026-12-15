@@ -39,9 +39,8 @@ async function refresh() {
   try {
     settings = await store.settings(); rows = (await store.list()).reverse();
     for (const i of document.querySelectorAll('[data-k]')) i.checked = settings[i.dataset.k];
-    for (const k of ['headline', 'expected_guests', 'blend', 'slide_seconds', 'slide_order']) if (document.activeElement !== $(k)) $(k).value = settings[k];
+    for (const k of ['headline', 'finale_every', 'finale_seconds', 'expected_guests', 'blend', 'slide_seconds', 'slide_order']) if (document.activeElement !== $(k)) $(k).value = settings[k];
     $('bv').textContent = $('blend').value; $('sv').textContent = $('slide_seconds').value;
-    $('finale').textContent = settings.finale ? 'Stop the finale' : 'Play the finale';
     for (const [t, k] of [['tabSelfie', 'selfie'], ['tabMemory', 'memory']]) {
       const w = rows.filter(r => r.kind === k && r.status === 'pending').length;
       $(t).querySelector('span').innerHTML = w ? `<b>(${w} waiting)</b>` : '';
@@ -82,7 +81,9 @@ $('blend').onchange = e => act(() => store.setSettings({ blend: +e.target.value 
 $('slide_seconds').oninput = e => $('sv').textContent = e.target.value;
 $('slide_seconds').onchange = e => act(() => store.setSettings({ slide_seconds: +e.target.value }));
 $('slide_order').onchange = e => act(() => store.setSettings({ slide_order: e.target.value }));
-$('finale').onclick = () => act(() => store.setSettings({ finale: !settings.finale }));
+$('finale').onclick = () => act(() => store.setSettings({ finale_at: new Date().toISOString() }), 'Playing on the mosaic screen');
+const num = (k, lo, hi, d) => $(k).onchange = e => act(() => store.setSettings({ [k]: Math.min(hi, Math.max(lo, Math.round(+e.target.value) || d)) }), 'Saved');
+num('finale_every', 0, 240, 15); num('finale_seconds', 10, 600, 45);
 $('approveAll').onclick = () => act(() => store.setStatus(rows.filter(r => r.kind === kind && r.status === 'pending').map(r => r.id), 'visible'), 'Approved');
 $('portrait').onchange = e => { const f = e.target.files[0]; if (f) act(async () => store.setPortrait(await cropJpeg(f, 900, 1200)), 'Portrait updated'); e.target.value = ''; };
 $('out').onclick = async () => { await store.logout(); location.reload(); };

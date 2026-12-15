@@ -17,9 +17,9 @@ label.f{display:grid;gap:4px;flex:1 1 200px}input[type=range]{accent-color:var(-
 <div class="panel"><label class="f">Birthday names, shown on all screens<input id="headline" maxlength="24"></label></div>
 <div class="tabs" role="tablist"><button role="tab" id="tabSelfie" aria-selected="true">Mosaic selfies <span></span></button><button role="tab" id="tabMemory" aria-selected="false">Slideshow photos <span></span></button></div>
 <section id="pSelfie" role="tabpanel" aria-labelledby="tabSelfie">
-<div class="panel"><h2>Mosaic screen</h2><div class="row"><button class="btn" id="finale"></button></div>
-<label class="sw"><input type="checkbox" data-k="accepting">Guests can send selfies</label><label class="sw"><input type="checkbox" data-k="moderation">Approve each selfie before it appears</label><label class="sw"><input type="checkbox" data-k="paused">Pause new selfies on the screen</label></div>
-<div class="panel"><h2>Mosaic setup</h2><div class="row" style="align-items:end"><label class="f">Selfies needed to fill the portrait<input id="expected_guests" type="number" min="1" max="2000"></label>
+<div class="panel"><h2>Mosaic screen</h2><div class="row" style="align-items:end"><label class="f">Show the full portrait every (minutes, 0 = never)<input id="finale_every" type="number" min="0" max="240"></label><label class="f">For (seconds)<input id="finale_seconds" type="number" min="10" max="600"></label><button class="btn" id="finale">Play it now</button></div>
+<label class="sw"><input type="checkbox" data-k="accepting">Guests can send selfies</label><label class="sw"><input type="checkbox" data-k="moderation">Approve each selfie before it appears</label><label class="sw"><input type="checkbox" data-k="mosaic_memories">Add slideshow photos to the mosaic too</label><label class="sw"><input type="checkbox" data-k="paused">Pause new selfies on the screen</label></div>
+<div class="panel"><h2>Mosaic setup</h2><div class="row" style="align-items:end"><label class="f">Photos needed to fill the portrait<input id="expected_guests" type="number" min="1" max="2000"></label>
 <label class="f"><span>Portrait strength: <b id="bv"></b>%</span><input id="blend" type="range" min="0" max="90"></label><label class="btn alt">Upload portrait<input id="portrait" type="file" accept="image/*" hidden></label></div></div>
 </section>
 <section id="pMemory" role="tabpanel" aria-labelledby="tabMemory" hidden>

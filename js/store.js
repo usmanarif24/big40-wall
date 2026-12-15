@@ -4,7 +4,8 @@ import { SUPABASE_URL, SUPABASE_KEY } from './config.js';
 export const isDemo = !SUPABASE_URL || new URLSearchParams(location.search).has('demo');
 const DEFAULTS = { accepting: true, moderation: false, paused: false, finale: false,
   expected_guests: 100, blend: 55, headline: 'Tala & Toulin', portrait_path: null,
-  accepting_memories: true, moderation_memories: true, slide_seconds: 6, slide_order: 'random', slide_selfies: false };
+  accepting_memories: true, moderation_memories: true, slide_seconds: 6, slide_order: 'random', slide_selfies: false,
+  mosaic_memories: true, finale_every: 15, finale_seconds: 45, finale_at: null };
 // p = { id, kind }. Memories also keep a small preview for the admin page.
 export const fileOf = (p, thumb) => p.kind === 'memory' ? `memory/${thumb ? 'thumb/' : ''}${p.id}.jpg` : `guest/${p.id}.jpg`;
 

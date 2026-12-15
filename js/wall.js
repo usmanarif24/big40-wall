@@ -44,7 +44,7 @@ function rebuild() {
   shown.forEach((id, k) => { for (const c of cellsFor(k)) tiles.set(c, id); });
   if (finaleOn && shown.length) order.slice(0, finaleFill).forEach((c, i) => { if (!tiles.has(c)) tiles.set(c, shown[i % shown.length]); });
   for (let c = 0; c < TOTAL; c++) drawCell(c, tiles.get(c));
-  $('count').textContent = shown.length ? `${shown.length} ${shown.length === 1 ? 'selfie' : 'selfies'} so far` : 'Be the first!';
+  $('count').textContent = shown.length ? `${shown.length} ${shown.length === 1 ? 'photo' : 'photos'} so far` : 'Be the first!';
 }
 function layout() {
   tile = Math.max(8, Math.floor(Math.min(innerHeight * .92 / ROWS, innerWidth * .5 / COLS)));
@@ -70,10 +70,11 @@ async function loadPortrait() {
 }
 async function load(p) {
   if (pics.has(p.id)) return;
-  const blob = await store.blob(p), img = await createImageBitmap(blob);
+  // Slideshow photos come with a small square preview: enough for a tile. The full photo loads only if spotlighted.
+  const mem = p.kind === 'memory', blob = await store.blob(p, mem), img = await createImageBitmap(blob);
   const thumb = Object.assign(document.createElement('canvas'), { width: 64, height: 64 });
   thumb.getContext('2d').drawImage(img, 0, 0, 64, 64); img.close();
-  pics.set(p.id, { thumb, name: p.name, url: URL.createObjectURL(blob) });
+  pics.set(p.id, { p, thumb, name: p.name, url: mem ? null : URL.createObjectURL(blob) });
 }
 
 // The database is the truth. Every change or poll simply re-syncs against it.
@@ -85,7 +86,7 @@ async function sync() {
     const old = settings;
     settings = await store.settings();
     const changed = await loadPortrait();
-    const rows = (await store.list()).filter(p => p.status === 'visible' && p.kind !== 'memory');
+    const rows = (await store.list()).filter(p => p.status === 'visible' && (p.kind !== 'memory' || settings.mosaic_memories));
     known = new Map(rows.map(p => [p.id, p]));
     const fresh = rows.filter(p => !pics.has(p.id));
     for (let i = 0; i < fresh.length; i += 8) await Promise.all(fresh.slice(i, i + 8).map(p => load(p).catch(e => console.warn('photo', p.id, e))));
@@ -96,11 +97,14 @@ async function sync() {
     const add = rows.map(p => p.id).filter(id => pics.has(id) && !shown.includes(id) && !queue.includes(id) && id !== spotting);
     if (first) shown.push(...add); else queue.push(...add);
     if (first || changed || before !== shown.length || old.expected_guests !== settings.expected_guests || old.blend !== settings.blend) rebuild();
-    gone.forEach(id => { URL.revokeObjectURL(pics.get(id).url); pics.delete(id); });
+    gone.forEach(id => { const u = pics.get(id).url; if (u) URL.revokeObjectURL(u); pics.delete(id); });
     $('msg').textContent = settings.accepting ? 'Join the mosaic' : 'The wall is closed';
     $('qr').hidden = !settings.accepting;
     $('happy').textContent = `Happy 40th ${settings.headline}!`;
-    if (settings.finale !== finaleOn) finale(settings.finale);
+    if (first) { seenAt = settings.finale_at; nextAuto = Date.now() + settings.finale_every * 60000; }
+    else if (settings.finale_at !== seenAt) { seenAt = settings.finale_at; startAuto(); }           // admin pressed Play now
+    else if (old.finale_every !== settings.finale_every) nextAuto = Date.now() + settings.finale_every * 60000;
+    updateFinale();
     $('net').textContent = isDemo ? 'DEMO: press D to add a test selfie' : '';
     first = false;
   } catch (e) { console.warn(e); $('net').textContent = 'Reconnecting…'; }
@@ -137,6 +141,7 @@ function burst(n, x = innerWidth / 2, y = innerHeight / 2, p = 16) {
 
 async function spotlight(id, ms) {
   const p = pics.get(id); if (!p) return false;
+  if (!p.url) p.url = URL.createObjectURL(await store.blob(p.p));
   const el = $('spot'), img = el.querySelector('img');
   img.src = p.url; await img.decode().catch(() => {});
   if (!known.has(id)) return false;
@@ -154,8 +159,17 @@ async function join(id) {
   })))]);
   rebuild();
 }
+// The celebration (portrait fully revealed) plays on a timer, or when admin presses Play now.
+let autoUntil = 0, nextAuto = Infinity, seenAt;
+function updateFinale() { const want = !!settings.finale || Date.now() < autoUntil; if (want !== finaleOn) finale(want); }
+function startAuto() { autoUntil = Date.now() + settings.finale_seconds * 1000; nextAuto = Date.now() + settings.finale_every * 60000; updateFinale(); }
+setInterval(() => {
+  if (!settings) return;
+  if (settings.finale_every > 0 && Date.now() >= nextAuto && !finaleOn) { if (shown.length) startAuto(); else nextAuto = Date.now() + 60000; }
+  else updateFinale();
+}, 1000);
 async function finale(on) {
-  finaleOn = on; document.body.classList.toggle('finale', on); $('happy').hidden = !on; finaleFill = 0;
+  finaleOn = on; if (on) $('spot').hidden = true; document.body.classList.toggle('finale', on); $('happy').hidden = !on; finaleFill = 0;
   if (!on) return rebuild();
   for (let i = 0; i < 48 && finaleOn; i++) { finaleFill = Math.ceil(TOTAL * (i + 1) / 48); rebuild(); await wait(70); }
   for (let i = 0; i < 14 && finaleOn; i++) { burst(60, innerWidth * Math.random(), innerHeight * .5, 18); await wait(450); }
