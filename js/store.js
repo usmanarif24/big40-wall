@@ -3,7 +3,7 @@ import { SUPABASE_URL, SUPABASE_KEY } from './config.js';
 
 export const isDemo = !SUPABASE_URL || new URLSearchParams(location.search).has('demo');
 const DEFAULTS = { accepting: true, moderation: false, paused: false, finale: false,
-  expected_guests: 100, blend: 55, headline: 'Tulin', portrait_path: null,
+  expected_guests: 100, blend: 55, headline: 'Tala & Toulin', portrait_path: null,
   accepting_memories: true, moderation_memories: true, slide_seconds: 6, slide_order: 'random', slide_selfies: false };
 // p = { id, kind }. Memories also keep a small preview for the admin page.
 export const fileOf = (p, thumb) => p.kind === 'memory' ? `memory/${thumb ? 'thumb/' : ''}${p.id}.jpg` : `guest/${p.id}.jpg`;
@@ -62,6 +62,9 @@ function supabaseStore() {
       if (old) await bucket.remove([old]);
     },
     portrait: async path => ok(await bucket.download(path)),
+    admins: async () => ok(await db.rpc('admin_list')),
+    addAdmin: async email => ok(await db.rpc('admin_add', { p_email: email })),
+    removeAdmin: async email => ok(await db.rpc('admin_remove', { p_email: email })),
     onChange(cb) {
       db.channel('live-' + Math.random())
         .on('postgres_changes', { event: '*', schema: 'public', table: 'photos' }, cb)
@@ -106,6 +109,7 @@ function demoStore() {
     async remove(rows) { for (const p of rows) await del('p/' + p.id); ping(); },
     async setPortrait(blob) { await set('portrait', blob); await this.setSettings({ portrait_path: crypto.randomUUID() }); },
     portrait: () => get('portrait'),
+    admins: async () => [{ email: 'you@demo', is_me: true }], addAdmin: async () => 'no_account', removeAdmin: async () => 'ok',
     onChange(cb) { cbs.push(cb); },
   };
 }

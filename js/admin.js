@@ -97,3 +97,27 @@ $('zip').onclick = () => act(async () => {
 }, 'Download ready');
 arm($('wipe'), () => act(() => store.remove(rows.filter(r => r.kind === kind)), 'Deleted'));
 store.onChange(refresh); refresh();
+
+// --- admins ---
+async function loadAdmins() {
+  try {
+    const list = await store.admins();
+    $('admins').replaceChildren(...list.map(a => {
+      const li = document.createElement('li'); li.style.margin = '8px 0';
+      li.append(a.email + (a.is_me ? ' (you)' : ''));
+      if (!a.is_me) { const b = document.createElement('button'); b.className = 'btn alt danger'; b.style.marginLeft = '10px'; b.textContent = 'Remove';
+        arm(b, async () => { try { await store.removeAdmin(a.email); toast('Removed'); } catch (e) { toast(e.message); } loadAdmins(); }); li.append(b); }
+      return li;
+    }));
+  } catch (e) { console.error(e); }
+}
+$('addAdmin').onsubmit = async e => {
+  e.preventDefault();
+  try {
+    const r = await store.addAdmin($('newAdmin').value);
+    toast(r === 'ok' ? 'Admin added' : 'No login with that email yet. Create it in Supabase first.');
+    if (r === 'ok') $('newAdmin').value = '';
+  } catch (x) { toast(x.message); }
+  loadAdmins();
+};
+loadAdmins();

@@ -11,7 +11,7 @@ create table public.settings (
   finale boolean not null default false,
   expected_guests int not null default 100 check (expected_guests between 1 and 2000),
   blend int not null default 55 check (blend between 0 and 90),
-  headline text not null default 'Tulin' check (length(headline) <= 24),
+  headline text not null default 'Tala & Toulin' check (length(headline) <= 24),
   portrait_path text
 );
 insert into public.settings default values;

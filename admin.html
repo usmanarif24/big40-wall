@@ -14,11 +14,12 @@ label.f{display:grid;gap:4px;flex:1 1 200px}input[type=range]{accent-color:var(-
 .danger{border-color:#ff5a6e!important;color:#ffb0ba}.armed{background:#c21c35!important;color:#fff}#toast{position:fixed;z-index:9;left:50%;bottom:16px;transform:translateX(-50%);background:#2a1245;border:1px solid var(--pink);padding:10px 18px;border-radius:999px}
 </style></head><body><main hidden>
 <header><h1 class="neon pink">Party control</h1><div class="row"><a class="btn alt" id="wallLink" href="wall.html" target="_blank">Mosaic screen</a><a class="btn alt" id="slideLink" href="slideshow.html" target="_blank">Slideshow screen</a><button class="btn alt" id="out">Sign out</button></div></header>
+<div class="panel"><label class="f">Birthday names, shown on all screens<input id="headline" maxlength="24"></label></div>
 <div class="tabs" role="tablist"><button role="tab" id="tabSelfie" aria-selected="true">Mosaic selfies <span></span></button><button role="tab" id="tabMemory" aria-selected="false">Slideshow photos <span></span></button></div>
 <section id="pSelfie" role="tabpanel" aria-labelledby="tabSelfie">
 <div class="panel"><h2>Mosaic screen</h2><div class="row"><button class="btn" id="finale"></button></div>
 <label class="sw"><input type="checkbox" data-k="accepting">Guests can send selfies</label><label class="sw"><input type="checkbox" data-k="moderation">Approve each selfie before it appears</label><label class="sw"><input type="checkbox" data-k="paused">Pause new selfies on the screen</label></div>
-<div class="panel"><h2>Mosaic setup</h2><div class="row" style="align-items:end"><label class="f">Name on screen<input id="headline" maxlength="24"></label><label class="f">Selfies needed to fill the portrait<input id="expected_guests" type="number" min="1" max="2000"></label>
+<div class="panel"><h2>Mosaic setup</h2><div class="row" style="align-items:end"><label class="f">Selfies needed to fill the portrait<input id="expected_guests" type="number" min="1" max="2000"></label>
 <label class="f"><span>Portrait strength: <b id="bv"></b>%</span><input id="blend" type="range" min="0" max="90"></label><label class="btn alt">Upload portrait<input id="portrait" type="file" accept="image/*" hidden></label></div></div>
 </section>
 <section id="pMemory" role="tabpanel" aria-labelledby="tabMemory" hidden>
@@ -29,6 +30,8 @@ label.f{display:grid;gap:4px;flex:1 1 200px}input[type=range]{accent-color:var(-
 <p style="margin:14px 0 0">Link to send guests now: <a id="shareLink" style="color:var(--cyan);word-break:break-all"></a> <button class="btn alt" id="copy">Copy</button></p></div>
 </section>
 <div class="panel"><div class="row" style="justify-content:space-between;margin-bottom:12px"><h2 style="margin:0">Photos <span id="n"></span></h2><button class="btn" id="approveAll" hidden>Approve all waiting</button></div><div id="grid"></div></div>
+<div class="panel"><h2>Admins</h2><p style="margin:0 0 10px;opacity:.8">To add someone: first create their login in Supabase (Authentication → Users → Add user), then enter their email here.</p>
+<form class="row" id="addAdmin"><input type="email" id="newAdmin" placeholder="Their email" required style="flex:1 1 220px;width:auto"><button class="btn">Make admin</button></form><ul id="admins" style="padding-left:20px"></ul></div>
 <div class="panel"><h2>After the party</h2><div class="row"><button class="btn alt" id="zip">Download all photos</button><button class="btn danger" id="wipe">Delete all in this tab</button></div></div>
 </main><div id="toast" role="status" hidden></div>
 <script src="vendor/supabase.js"></script><script type="module" src="js/admin.js"></script></body></html>
