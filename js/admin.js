@@ -1,5 +1,5 @@
-import { store, requireLogin, cropJpeg, isDemo } from './store.js';
-import { zipSync } from '../vendor/fflate.js';
+import { store, requireLogin, cropJpeg, isDemo } from './store.js?v=1797330504';
+import { zipSync } from '../vendor/fflate.js?v=1797330504';
 const $ = id => document.getElementById(id);
 let settings, rows = [], kind = 'selfie', tt;
 const cards = new Map();

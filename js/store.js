@@ -1,5 +1,5 @@
 // One data layer, two backends: Supabase, or a local demo (?demo, or no config).
-import { SUPABASE_URL, SUPABASE_KEY } from './config.js';
+import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=1797330504';
 
 export const isDemo = !SUPABASE_URL || new URLSearchParams(location.search).has('demo');
 const DEFAULTS = { accepting: true, moderation: false, paused: false, finale: false,

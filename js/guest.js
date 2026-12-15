@@ -1,4 +1,4 @@
-import { store, decode, fitJpeg, cropJpeg } from './store.js';
+import { store, decode, fitJpeg, cropJpeg } from './store.js?v=1797330504';
 const $ = id => document.getElementById(id);
 const COLORS = { Pink: '#ff3fa4', Cyan: '#29d9ff', Yellow: '#ffe14d', Orange: '#ff8a1f', Green: '#4dff88', Violet: '#b04dff' };
 const shot = $('shot').getContext('2d'), glow = $('glow').getContext('2d'), ink = $('ink').getContext('2d');

@@ -1,6 +1,6 @@
-import { store, isDemo, requireLogin } from './store.js';
-import { startBackdrop } from './backdrop.js';
-import { qrcode } from '../vendor/qrcode.mjs';
+import { store, isDemo, requireLogin } from './store.js?v=1797330504';
+import { startBackdrop } from './backdrop.js?v=1797330504';
+import { qrcode } from '../vendor/qrcode.mjs?v=1797330504';
 
 const $ = id => document.getElementById(id), wait = ms => new Promise(r => setTimeout(r, ms));
 const COLORS = ['#ff3fa4', '#29d9ff', '#ffa02e', '#b04dff'];
